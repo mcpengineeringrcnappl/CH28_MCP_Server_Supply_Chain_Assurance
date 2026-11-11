@@ -1,0 +1,15 @@
+
+> mcp-ch28-mcp-server-supply-chain-assurance@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-6qkM92
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 135ms
+ ✓ src/learning.test.tsx (10 tests) 289ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:19:41
+   Duration  1.23s (environment 44%, tests 21%, transform 14%, setup 14%, import 7%)
+

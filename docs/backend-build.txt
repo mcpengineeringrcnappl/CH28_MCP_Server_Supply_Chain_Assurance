@@ -1,0 +1,57 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 907B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 600B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/mcp-ch12-companion-backend:local
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 83B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc
+#5 resolve docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 66.22kB 0.0s done
+#6 DONE 0.0s
+
+#7 [3/8] COPY requirements.lock ./
+#7 CACHED
+
+#8 [5/8] COPY companion ./companion
+#8 CACHED
+
+#9 [4/8] RUN pip install -r requirements.lock && (id -u companion >/dev/null 2>&1 || useradd --uid 10001 --create-home companion)
+#9 CACHED
+
+#10 [2/8] WORKDIR /app
+#10 CACHED
+
+#11 [6/8] COPY tests ./tests
+#11 CACHED
+
+#12 [7/8] COPY . /project/backend
+#12 DONE 0.0s
+
+#13 [8/8] COPY profile.json /project/profile.json
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:d85cfc7244bf6e0c9cd97f53f71f0a1842dbff07a3ae379046e2db69fef2e80e
+#14 exporting manifest sha256:d85cfc7244bf6e0c9cd97f53f71f0a1842dbff07a3ae379046e2db69fef2e80e 0.0s done
+#14 exporting config sha256:c3a2bfedcec3268cd9037804b061ad27afe9e209bb0d4192629382957bfe45f1 done
+#14 exporting attestation manifest sha256:ea27719baae93d050747a23fc13e484da76f8efb497d413c8ef49e416e107831 0.0s done
+#14 exporting manifest list sha256:1ca0fb6eb1e935d0ec0cd8db44eb897bc04bee123b9779dd49a6e711298628bb done
+#14 naming to docker.io/library/mcp-ch28-companion-backend:local done
+#14 unpacking to docker.io/library/mcp-ch28-companion-backend:local 0.0s done
+#14 DONE 0.4s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s

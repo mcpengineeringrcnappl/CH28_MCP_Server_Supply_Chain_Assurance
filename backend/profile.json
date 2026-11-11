@@ -1,0 +1,186 @@
+{
+  "chapter": 28,
+  "title": "MCP Server Supply Chain Assurance",
+  "concept": "MCP Supply-Chain Security, Server Hardening and Runtime Protection",
+  "domain": "Open Source Software",
+  "policy": "Require provenance, pinned dependencies, artifact verification, minimal images and patch SLAs.",
+  "entities": [
+    "Server artifact",
+    "dependency",
+    "SBOM",
+    "signature",
+    "vulnerability",
+    "runtime policy"
+  ],
+  "capabilities": [
+    {
+      "name": "server_package_intake",
+      "description": "Server package intake",
+      "server": "primary"
+    },
+    {
+      "name": "sbom_review",
+      "description": "SBOM review",
+      "server": "primary"
+    },
+    {
+      "name": "signature_verification",
+      "description": "signature verification",
+      "server": "primary"
+    },
+    {
+      "name": "vulnerability_triage",
+      "description": "vulnerability triage",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "supply_chain-review",
+  "records": [
+    {
+      "id": "cf319453-5435-4d7f-a552-72ae8a83c63f",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Server artifact / synthetic alpha",
+      "kind": "Server artifact",
+      "data": {
+        "artifact": "sandbox-server-1.0",
+        "sbom": [
+          {
+            "name": "demo-foundation",
+            "version": "1.0.0",
+            "severity": "low"
+          }
+        ],
+        "runtime_policy": "non-root, read-only filesystem, fixed capabilities"
+      }
+    },
+    {
+      "id": "b0f5b0de-416e-43ea-93f6-97769b8c218b",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Server artifact / synthetic beta",
+      "kind": "Server artifact",
+      "data": {
+        "artifact": "sandbox-server-1.0",
+        "sbom": [
+          {
+            "name": "demo-foundation",
+            "version": "1.0.0",
+            "severity": "low"
+          }
+        ],
+        "runtime_policy": "non-root, read-only filesystem, fixed capabilities"
+      }
+    },
+    {
+      "id": "4e1c7df4-529f-4824-8eb7-d5f857a2c130",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Server artifact / synthetic alpha",
+      "kind": "Server artifact",
+      "data": {
+        "artifact": "sandbox-server-1.0",
+        "sbom": [
+          {
+            "name": "demo-foundation",
+            "version": "1.0.0",
+            "severity": "low"
+          }
+        ],
+        "runtime_policy": "non-root, read-only filesystem, fixed capabilities"
+      }
+    },
+    {
+      "id": "0cbc3c5c-9b2c-4571-961b-4e8660c2a579",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Server artifact / synthetic beta",
+      "kind": "Server artifact",
+      "data": {
+        "artifact": "sandbox-server-1.0",
+        "sbom": [
+          {
+            "name": "demo-foundation",
+            "version": "1.0.0",
+            "severity": "low"
+          }
+        ],
+        "runtime_policy": "non-root, read-only filesystem, fixed capabilities"
+      }
+    }
+  ],
+  "example_parameters": {
+    "tampered": false
+  },
+  "denied_parameters": {
+    "tampered": true
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "tampered": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "artifact": {
+        "type": "string"
+      },
+      "sbom": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "severity"
+          ]
+        }
+      },
+      "runtime_policy": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "artifact",
+      "sbom",
+      "runtime_policy"
+    ]
+  },
+  "ui_port": 5201,
+  "api_port": 8028,
+  "accent": "#34746c",
+  "personas": [
+    "Platform security engineer",
+    "open-source maintainer",
+    "risk reviewer"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
